@@ -6,7 +6,9 @@
   "main": "./dist/commonjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/commonjs/index.d.ts",
-  "bin": "./dist/esm/bin.mjs",
+  "bin": {
+    "sync-content": "dist/esm/bin.mjs"
+  },
   "type": "module",
   "tshy": {
     "exports": {
@@ -34,8 +36,7 @@
   "license": "BlueOak-1.0.0",
   "scripts": {
     "preversion": "npm test",
-    "postversion": "npm publish",
-    "prepublishOnly": "git push origin --follow-tags",
+    "postversion": "git push origin --follow-tags",
     "prepare": "tshy",
     "pretest": "npm run prepare",
     "presnap": "npm run prepare",
@@ -68,5 +69,8 @@
   "funding": {
     "url": "https://github.com/sponsors/isaacs"
   },
-  "repository": "git@github.com/isaacs/sync-content"
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/isaacs/sync-content.git"
+  }
 }
